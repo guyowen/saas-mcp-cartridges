@@ -4,7 +4,7 @@
 
 **Publisher contact:** `themes_designs.9v@icloud.com`
 
-"SaaS Agent Runtime" (the "extension") is a Chrome extension that provides a policy-gated Side Panel workspace and declarative DOM automation assistant for supported business SaaS web applications (currently QuickBooks Online), with an optional local command-line/MCP companion. This policy describes exactly what data the extension handles. It matches the disclosures made in the Chrome Web Store Privacy Practices tab.
+"SaaS Agent Runtime" (the "extension") is a Chrome extension that provides a policy-gated Side Panel workspace and declarative DOM automation assistant for supported business SaaS web applications, with an optional local command-line/MCP companion. This policy describes exactly what data the extension handles. It matches the disclosures made in the Chrome Web Store Privacy Practices tab.
 
 ## Summary
 
@@ -17,7 +17,7 @@
 
 | Data | When | Where it goes |
 | :--- | :--- | :--- |
-| **Website content** of the supported SaaS page you enabled it on (the page's controls, labels, values and error messages), after redaction | Only on origins you grant (`qbo.intuit.com`, `app.qbo.intuit.com`, `sandbox.qbo.intuit.com`) when you click "Enable QuickBooks Online" | Shown to you in the Side Panel ("Capture Snapshot"). Sent off the page only to the local companion if you enabled it (below) |
+| **Website content** of the supported SaaS page you enabled it on (the page's controls, labels, values and error messages), after redaction | Only on supported SaaS origins you explicitly grant via the Side Panel (as declared in the extension's `optional_host_permissions`) | Shown to you in the Side Panel ("Capture Snapshot"). Sent off the page only to the local companion if you enabled it (below) |
 | **Cartridge files** (public, declarative JSON describing how to find controls on a supported site) | When you open the Side Panel or click "Force Refresh" | Downloaded from a GitHub-hosted address pinned in the extension. The request carries no page data; like any web request, the host sees your IP address and browser user agent. Stored in `chrome.storage.local` after validation |
 | **Pending-action records** (action name, tab and control identifiers, timestamp) | Only while a confirmed action is being carried out | `chrome.storage.session` in the Side Panel; discarded when the browser session ends or you dismiss them. They contain no page text or field values |
 
