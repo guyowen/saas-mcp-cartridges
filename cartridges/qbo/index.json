@@ -1,0 +1,17 @@
+{
+  "indexVersion": "1",
+  "updatedAt": "2026-12-07T23:24:48.104Z",
+  "cartridges": {
+    "qbo": [
+      {
+        "cartridgeVersion": "0.1.0",
+        "schemaVersion": 1,
+        "driverId": "qbo",
+        "driverApi": 1,
+        "sha256": "e5e4a8c9c242843c169ce606b98e440a814f88e5212a22d513995e8a3cba8924",
+        "url": "https://raw.githubusercontent.com/guyowen/saas-mcp-cartridges/main/cartridges/qbo/qbo.cartridge.json",
+        "publishedAt": "2026-12-07T23:24:48.104Z"
+      }
+    ]
+  }
+}

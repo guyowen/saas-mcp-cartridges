@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "driverId": "qbo",
+  "driverApi": 1,
+  "cartridgeVersion": "0.1.0",
+  "name": "QuickBooks Online",
+  "origins": [
+    "https://qbo.intuit.com/*",
+    "https://app.qbo.intuit.com/*",
+    "https://sandbox.qbo.intuit.com/*"
+  ],
+  "routes": [
+    {
+      "id": "bank-feeds",
+      "urlPattern": "^/app/banking(?:/|$)",
+      "widgetIds": ["bank-feed-grid", "category-combobox"]
+    },
+    {
+      "id": "expenses-list",
+      "urlPattern": "^/app/expenses(?:/|$)",
+      "widgetIds": ["expenses-table", "category-combobox"]
+    },
+    {
+      "id": "expense-drawer",
+      "urlPattern": "^/app/expense(?:/|$)",
+      "widgetIds": ["split-grid", "category-combobox"]
+    },
+    {
+      "id": "invoices-list",
+      "urlPattern": "^/app/invoices(?:/|$)",
+      "widgetIds": ["invoices-table"]
+    },
+    {
+      "id": "vendors-list",
+      "urlPattern": "^/app/vendors(?:/|$)",
+      "widgetIds": ["category-combobox"]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "bank-feed-grid",
+      "capability": "virtualized-bank-feed",
+      "slots": {
+        "container": {
+          "locators": [
+            { "kind": "automationId", "value": "banking-transactions-grid" },
+            { "kind": "css", "selector": "table[aria-label=\"Table data rows\"]" }
+          ]
+        },
+        "row": {
+          "locators": [
+            { "kind": "css", "selector": "table[aria-label=\"Table data rows\"] tr" },
+            { "kind": "role", "role": "row" }
+          ]
+        },
+        "selectCheckbox": {
+          "locators": [
+            { "kind": "css", "selector": "input[aria-label^=\"select transaction \"]" }
+          ],
+          "withinTarget": true
+        },
+        "categoryTrigger": {
+          "locators": [
+            { "kind": "css", "selector": "[aria-label=\"Select type of transaction\"]" },
+            { "kind": "role", "role": "combobox" }
+          ],
+          "withinTarget": true
+        },
+        "postButton": {
+          "locators": [
+            { "kind": "css", "selector": "button[aria-label=\"action-phantom post-action\"]" },
+            { "kind": "role", "role": "button", "name": "Post", "exact": true }
+          ],
+          "withinTarget": true
+        },
+        "matchButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Match", "exact": true }
+          ],
+          "withinTarget": true
+        },
+        "excludeButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Exclude", "exact": true }
+          ],
+          "withinTarget": true
+        },
+        "splitButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Split", "exact": true }
+          ],
+          "withinTarget": true
+        },
+        "filterCombobox": {
+          "locators": [
+            { "kind": "automationId", "value": "selected-filter-none" },
+            { "kind": "role", "role": "combobox", "name": "Transaction types" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "category-combobox",
+      "capability": "portal-combobox",
+      "slots": {
+        "trigger": {
+          "locators": [
+            { "kind": "automationId", "value": "lazy_account_line_1__textField" },
+            { "kind": "css", "selector": "input[aria-label=\"Category\"][data-testid=\"__textField\"]" },
+            { "kind": "role", "role": "combobox", "name": "Category" }
+          ],
+          "withinTarget": true
+        },
+        "payeeTrigger": {
+          "locators": [
+            { "kind": "automationId", "value": "payee_quickfill__textField" },
+            { "kind": "role", "role": "combobox", "name": "Payee" }
+          ]
+        },
+        "paymentAccountTrigger": {
+          "locators": [
+            { "kind": "automationId", "value": "payment_account__textField" },
+            { "kind": "role", "role": "combobox", "name": "Choose an account" }
+          ]
+        },
+        "listbox": {
+          "locators": [
+            { "kind": "css", "selector": "[id^=\"idsDropdown\"][role=\"listbox\"]" },
+            { "kind": "role", "role": "listbox" }
+          ],
+          "portalRoot": "body"
+        },
+        "option": {
+          "locators": [
+            { "kind": "role", "role": "option" }
+          ],
+          "portalRoot": "body"
+        }
+      }
+    },
+    {
+      "id": "split-grid",
+      "capability": "split-grid",
+      "slots": {
+        "drawer": {
+          "locators": [
+            { "kind": "css", "selector": "[data-testid=\"ExpenseLayout_close\"]" },
+            { "kind": "role", "role": "table" }
+          ]
+        },
+        "addLinesButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Add lines", "exact": true }
+          ]
+        },
+        "deleteLine1Button": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Delete line 1", "exact": true }
+          ]
+        },
+        "clearAllLinesButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Clear all lines", "exact": true }
+          ]
+        },
+        "saveButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Save and close", "exact": true },
+            { "kind": "role", "role": "button", "name": "Save", "exact": true }
+          ]
+        },
+        "closeButton": {
+          "locators": [
+            { "kind": "automationId", "value": "ExpenseLayout_close" },
+            { "kind": "role", "role": "button", "name": "Close", "exact": true }
+          ]
+        }
+      }
+    },
+    {
+      "id": "expenses-table",
+      "capability": "expenses-table",
+      "slots": {
+        "row": {
+          "locators": [
+            { "kind": "role", "role": "row" }
+          ]
+        },
+        "inlineCategory": {
+          "locators": [
+            { "kind": "css", "selector": "input[aria-label=\"Category\"][data-testid=\"__textField\"]" },
+            { "kind": "automationId", "value": "__textField" }
+          ],
+          "withinTarget": true
+        },
+        "viewEditButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "View/Edit", "exact": true }
+          ],
+          "withinTarget": true
+        },
+        "clearFilterLink": {
+          "locators": [
+            { "kind": "automationId", "value": "clear_filter_link" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "invoices-table",
+      "capability": "invoices-table",
+      "slots": {
+        "row": {
+          "locators": [
+            { "kind": "role", "role": "row" }
+          ]
+        },
+        "viewEditButton": {
+          "locators": [
+            { "kind": "automationId", "value": "edit-action-button" },
+            { "kind": "role", "role": "button", "name": "View/Edit" }
+          ],
+          "withinTarget": true
+        },
+        "receivePaymentButton": {
+          "locators": [
+            { "kind": "role", "role": "button", "name": "Receive payment" }
+          ],
+          "withinTarget": true
+        },
+        "moreActionsButton": {
+          "locators": [
+            { "kind": "css", "selector": "button[aria-haspopup=\"menu\"]" },
+            { "kind": "role", "role": "button", "name": "More actions" }
+          ],
+          "withinTarget": true
+        },
+        "overflowMenu": {
+          "locators": [
+            { "kind": "role", "role": "menu" }
+          ],
+          "portalRoot": "body"
+        },
+        "nextPageButton": {
+          "locators": [
+            { "kind": "automationId", "value": "table-next-page-button" }
+          ]
+        }
+      }
+    }
+  ],
+  "settleSignals": {
+    "loadingSpinner": {
+      "locators": [
+        { "kind": "css", "selector": "#web-shell-spinner" },
+        { "kind": "css", "selector": "[aria-busy=\"true\"]" },
+        { "kind": "role", "role": "progressbar" }
+      ],
+      "portalRoot": "body"
+    },
+    "successToast": {
+      "locators": [
+        { "kind": "role", "role": "status" }
+      ]
+    },
+    "errorAlert": {
+      "locators": [
+        { "kind": "role", "role": "alert" },
+        { "kind": "css", "selector": "[aria-invalid=\"true\"]" }
+      ]
+    },
+    "defaultTimeoutMs": 10000
+  },
+  "policies": [
+    {
+      "tier": "draft",
+      "actionId": "select-category",
+      "idempotent": true,
+      "requireConfirm": false,
+      "widgetId": "category-combobox"
+    },
+    {
+      "tier": "commit",
+      "actionId": "post-bank-txn",
+      "requireConfirm": true,
+      "widgetId": "bank-feed-grid",
+      "confirmPrompt": "Confirm posting this bank feed transaction to the QuickBooks register?",
+      "postCondition": {
+        "kind": "targetDetached"
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "match-bank-txn",
+      "requireConfirm": true,
+      "widgetId": "bank-feed-grid",
+      "confirmPrompt": "Confirm matching this bank feed transaction to an existing QuickBooks record?",
+      "postCondition": {
+        "kind": "targetDetached"
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "exclude-bank-txn",
+      "requireConfirm": true,
+      "widgetId": "bank-feed-grid",
+      "confirmPrompt": "Confirm excluding this transaction from the QuickBooks bank feed?",
+      "postCondition": {
+        "kind": "targetDetached"
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "save-expense",
+      "requireConfirm": true,
+      "widgetId": "split-grid",
+      "confirmPrompt": "Confirm saving this expense in QuickBooks Online?",
+      "postCondition": {
+        "kind": "allOf",
+        "conditions": [
+          {
+            "kind": "elementDetached",
+            "slot": {
+              "locators": [
+                { "kind": "automationId", "value": "ExpenseLayout_close" }
+              ]
+            }
+          },
+          {
+            "kind": "elementVisible",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "status" }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "send-invoice",
+      "requireConfirm": true,
+      "widgetId": "invoices-table",
+      "confirmPrompt": "Confirm sending this invoice to the customer?",
+      "postCondition": {
+        "kind": "allOf",
+        "conditions": [
+          {
+            "kind": "elementDetached",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "dialog" }
+              ],
+              "portalRoot": "body"
+            }
+          },
+          {
+            "kind": "elementVisible",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "status" }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "receive-payment",
+      "requireConfirm": true,
+      "widgetId": "invoices-table",
+      "confirmPrompt": "Confirm recording payment for this invoice in QuickBooks Online?",
+      "postCondition": {
+        "kind": "allOf",
+        "conditions": [
+          {
+            "kind": "elementDetached",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "dialog" }
+              ],
+              "portalRoot": "body"
+            }
+          },
+          {
+            "kind": "elementVisible",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "status" }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "pay-vendors",
+      "requireConfirm": true,
+      "confirmPrompt": "Confirm submitting vendor payment(s) in QuickBooks Online?",
+      "postCondition": {
+        "kind": "allOf",
+        "conditions": [
+          {
+            "kind": "elementDetached",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "dialog" }
+              ],
+              "portalRoot": "body"
+            }
+          },
+          {
+            "kind": "elementVisible",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "status" }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "create-bill",
+      "requireConfirm": true,
+      "confirmPrompt": "Confirm creating this vendor bill in QuickBooks Online?",
+      "postCondition": {
+        "kind": "allOf",
+        "conditions": [
+          {
+            "kind": "elementDetached",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "dialog" }
+              ],
+              "portalRoot": "body"
+            }
+          },
+          {
+            "kind": "elementVisible",
+            "slot": {
+              "locators": [
+                { "kind": "role", "role": "status" }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "void-txn",
+      "requireConfirm": true,
+      "widgetId": "invoices-table",
+      "confirmPrompt": "Confirm voiding this transaction in QuickBooks Online?",
+      "postCondition": {
+        "kind": "textEquals",
+        "slot": {
+          "locators": [
+            { "kind": "role", "role": "status" },
+            { "kind": "role", "role": "cell", "name": "Voided" },
+            { "kind": "role", "role": "row" }
+          ],
+          "withinTarget": true
+        },
+        "expected": "Voided"
+      }
+    },
+    {
+      "tier": "commit",
+      "actionId": "delete-txn",
+      "requireConfirm": true,
+      "widgetId": "invoices-table",
+      "confirmPrompt": "Confirm permanently deleting this transaction in QuickBooks Online?",
+      "postCondition": {
+        "kind": "targetDetached"
+      }
+    }
+  ],
+  "redactions": [
+    {
+      "id": "contact-drawer-tax-id",
+      "slot": {
+        "locators": [
+          { "kind": "automationId", "value": "contact-drawer-tax-id" },
+          { "kind": "css", "selector": "[data-testid=\"contact-drawer-tax-id\"]" }
+        ]
+      },
+      "replacement": "[REDACTED_TAX_ID]"
+    },
+    {
+      "id": "bank-account-number",
+      "slot": {
+        "locators": [
+          { "kind": "label", "text": "Bank account number" },
+          { "kind": "css", "selector": "input[aria-label=\"Bank account number\"]" }
+        ]
+      },
+      "replacement": "[REDACTED_BANK]"
+    },
+    {
+      "id": "routing-number",
+      "slot": {
+        "locators": [
+          { "kind": "label", "text": "Routing number" },
+          { "kind": "css", "selector": "input[aria-label=\"Routing number\"]" }
+        ]
+      },
+      "replacement": "[REDACTED_BANK]"
+    },
+    {
+      "id": "contact-drawer-account-no",
+      "slot": {
+        "locators": [
+          { "kind": "automationId", "value": "contact-drawer-account-no" },
+          { "kind": "css", "selector": "[data-testid=\"contact-drawer-account-no\"]" }
+        ]
+      },
+      "replacement": "[REDACTED_BANK]"
+    },
+    {
+      "id": "ein-ssn-regex",
+      "valuePattern": "\\b\\d{2}-\\d{7}\\b|\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "replacement": "[REDACTED_TAX_ID]"
+    },
+    {
+      "id": "password",
+      "slot": {
+        "locators": [
+          { "kind": "css", "selector": "input[type=\"password\"]" }
+        ]
+      },
+      "replacement": "[REDACTED]"
+    }
+  ]
+}
