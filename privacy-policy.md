@@ -2,7 +2,7 @@
 
 **Effective date:** 2026-12-07
 
-**Publisher contact:** `<PUBLISHER CONTACT EMAIL OR SUPPORT URL: fill in before hosting>`
+**Publisher contact:** `themes_designs.9v@icloud.com`
 
 "SaaS Agent Runtime" (the "extension") is a Chrome extension that provides a policy-gated Side Panel workspace and declarative DOM automation assistant for supported business SaaS web applications (currently QuickBooks Online), with an optional local command-line/MCP companion. This policy describes exactly what data the extension handles. It matches the disclosures made in the Chrome Web Store Privacy Practices tab.
 
